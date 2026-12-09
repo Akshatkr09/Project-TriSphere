@@ -1,2 +1,15 @@
-import express from "express";import cors from "cors";import helmet from "helmet";import rateLimit from "express-rate-limit";import {router} from "./routes/index.js";import {errorHandler} from "./lib/errors.js";
-export const app=express();app.use(helmet());app.use(cors({origin:(process.env.WEB_ORIGIN||"http://localhost:3000").split(","),credentials:true}));app.use(express.json({limit:"100kb"}));app.use("/api/v1/auth",rateLimit({windowMs:900000,limit:30,standardHeaders:true,legacyHeaders:false}));app.get("/health",(_req,res)=>res.json({status:"ok",service:"trisphere-api"}));app.use("/api/v1",router);app.use((_req,res)=>res.status(404).json({error:{code:"NOT_FOUND",message:"Route not found."}}));app.use(errorHandler);
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import { router } from "./routes/index.js";
+import { errorHandler } from "./lib/errors.js";
+export const app=express();
+app.use(helmet());
+app.use(cors({origin:(process.env.WEB_ORIGIN||"http://localhost:3000").split(",").map(v=>v.trim()),credentials:true}));
+app.use(express.json({limit:"100kb"}));
+app.use("/api/v1/auth",rateLimit({windowMs:900000,limit:30,standardHeaders:true,legacyHeaders:false}));
+app.get("/health",(_req,res)=>res.json({status:"ok",service:"trisphere-api"}));
+app.use("/api/v1",router);
+app.use((_req,res)=>res.status(404).json({error:{code:"NOT_FOUND",message:"Route not found."}}));
+app.use(errorHandler);
