@@ -6,11 +6,11 @@
 
 ## Live application
 
-- **Web app:** https://trisphere-web-akshatkr09s-projects.vercel.app
+- **Web app:** https://trisphere-web.vercel.app
 - **API health:** https://trisphere-api-final.onrender.com/health
 - **Pricing API docs:** https://trisphere-pricing-final.onrender.com/docs
 
-The API and pricing services are hosted on Render; the web app is hosted on Vercel. The API requires the Neon `DATABASE_URL` and a strong `JWT_ACCESS_SECRET` in Render before booking and login flows can run. On startup, the API applies Prisma migrations and seeds the synthetic demo accounts and properties.
+The web app is deployed on Vercel, while the Express API and FastAPI pricing service run on Render. The API is connected to Neon PostgreSQL; its startup command applies Prisma migrations and seeds the synthetic demo accounts, properties and 900 nightly-inventory rows. Payments are simulated only.
 
 ## Features
 
