@@ -17,8 +17,9 @@ export default function Register() {
     e.preventDefault(); setBusy(true); setError("");
     try {
       await api("/auth/register",{method:"POST",body:JSON.stringify({name,email,password})});
-      const login=await api<{accessToken:string}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});
+      const login=await api<{accessToken:string;user:{role:string}}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});
       localStorage.setItem("trisphere_token",login.accessToken);
+      localStorage.setItem("trisphere_role",login.user.role);
       const next=new URLSearchParams(window.location.search).get("next");
       router.replace(next&&next.startsWith("/")&&!next.startsWith("//")?next:"/");
       router.refresh();
