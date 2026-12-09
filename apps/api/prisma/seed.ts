@@ -4,7 +4,12 @@ import bcrypt from "bcryptjs";
 
 const db = new PrismaClient();
 
-type HotelSeed = {\n  slug: string; name: string; city: string; description: string; imageUrl: string;\n  rating: number; amenities: string[]; rooms: [string, string, number, number, number][];\n};\n\nconst hotels: HotelSeed[] = [
+type HotelSeed = {
+  slug: string; name: string; city: string; description: string; imageUrl: string;
+  rating: number; amenities: string[]; rooms: [string, string, number, number, number][];
+};
+
+const hotels: HotelSeed[] = [
   {
     slug: "coastal-haven-goa",
     name: "Coastal Haven Resort",
