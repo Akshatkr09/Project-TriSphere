@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 
 const db = new PrismaClient();
 
-const hotels = [
+type HotelSeed = {\n  slug: string; name: string; city: string; description: string; imageUrl: string;\n  rating: number; amenities: string[]; rooms: [string, string, number, number, number][];\n};\n\nconst hotels: HotelSeed[] = [
   {
     slug: "coastal-haven-goa",
     name: "Coastal Haven Resort",
@@ -41,7 +41,7 @@ const hotels = [
     amenities: ["Restaurant", "Wi-Fi", "Airport transfer"],
     rooms: [["Classic Double", "Modern double room", 2, 12, 3600]],
   },
-] as const;
+];
 
 async function main() {
   const passwordHash = await bcrypt.hash("TripSphere@123", 12);
