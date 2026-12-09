@@ -17,11 +17,12 @@ export default function Login() {
     setBusy(true);
     setError("");
     try {
-      const r = await api<{accessToken:string}>("/auth/login", {
+      const r = await api<{accessToken:string;user:{role:string}}>("/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password })
       });
       localStorage.setItem("trisphere_token", r.accessToken);
+      localStorage.setItem("trisphere_role", r.user.role);
       const next = new URLSearchParams(window.location.search).get("next");
       router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
       router.refresh();
