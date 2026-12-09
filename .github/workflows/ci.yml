@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=. pytest -q
-  api:
+  node:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +28,13 @@ jobs:
       - run: npm run db:generate
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/trisphere
+      - run: npm run test
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/trisphere
+          JWT_ACCESS_SECRET: ci-only-secret-with-sufficient-length
       - run: npm run build
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/trisphere
           JWT_ACCESS_SECRET: ci-only-secret-with-sufficient-length
           JWT_REFRESH_SECRET: ci-only-refresh-secret
+          NEXT_PUBLIC_API_URL: https://example.invalid/api/v1
