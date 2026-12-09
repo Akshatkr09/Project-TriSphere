@@ -1,29 +1,98 @@
 # TripSphere
 
-Travel search, room inventory and reservation platform for the TripSphere technical assessment.
+**A full-stack travel reservation demo** for discovering properties, checking nightly inventory, holding rooms and completing a sandbox booking.
 
-## Stack
-- Next.js App Router, TypeScript and Tailwind CSS
-- Express REST API + Prisma ORM
-- PostgreSQL (Neon for hosted database)
-- FastAPI for deterministic pricing and property ranking
+[![CI](https://github.com/Akshatkr09/Project-TriSphere/actions/workflows/ci.yml/badge.svg)](https://github.com/Akshatkr09/Project-TriSphere/actions)
 
-Express owns authoritative booking, payment and inventory state. FastAPI provides stateless pricing/search calculations only.
+## Live application
 
-## Core workflow
-Property search → room/date availability → expiring inventory hold → sandbox payment → confirmation → itinerary/cancellation.
+- **Web app:** https://trisphere-web-akshatkr09s-projects.vercel.app
+- **API health:** https://trisphere-api.onrender.com/health
+- **Pricing API docs:** https://trisphere-pricing.onrender.com/docs
 
-Inventory decrements for every reserved night inside a serializable database transaction with row locks. Payment failure and cancellation restore inventory in the same transaction. Idempotency keys protect hold and payment requests.
+> Deployment URLs are configured in the hosting projects. A successful build and live runtime still depend on adding the Neon database URL and completing the initial deploy. Check the status before sharing a public demo.
 
-## Local setup
-1. Install Node.js 20+, Python 3.11+ and Docker.
-2. Copy `.env.example` to `.env`; set database URL and JWT secrets.
-3. Run `docker compose up -d db redis`.
-4. Run `npm install`.
-5. Run `npm run db:generate && npm run db:migrate && npm run db:seed`.
-6. Run `npm run dev`.
+## Features
 
-Web: http://localhost:3000 · API: http://localhost:4000/api/v1 · API health: http://localhost:4000/health · Pricing: http://localhost:8000/docs
+- Search properties by destination and view property and room details.
+- Night-by-night availability lookup from PostgreSQL inventory.
+- Atomic room holds with expiry and idempotency protection.
+- Sandbox payment success/failure, confirmation, cancellation and refund-state handling.
+- JWT sign-in and role-protected manager/admin endpoints.
+- Decimal-based pricing and property ranking service using FastAPI.
+- Seeded synthetic properties and role-based demo users.
 
-## Important notes
-Payments use an explicit sandbox adapter; no real charge is made. Property and inventory seed data is synthetic. Do not use real traveler information. See `docs/ASSESSMENT.md` for the implementation map and limitations.
+## Architecture
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | Next.js 15, React, TypeScript, Tailwind | Search, property detail, checkout, trip dashboard |
+| Core API | Node.js, Express, Prisma | Identity, availability, booking lifecycle, access control |
+| Database | PostgreSQL (Neon compatible) | Users, properties, inventory, bookings and payments |
+| Pricing | Python, FastAPI, Pydantic | Decimal pricing, filtering and ranking |
+| Local services | Docker Compose | PostgreSQL and Redis |
+| CI | GitHub Actions | Python tests, Prisma generation, TypeScript builds |
+
+## Local development
+
+Requirements: Node.js 20+, Python 3.11+, and Docker.
+
+1. Copy `.env.example` to `.env` and set a strong `JWT_ACCESS_SECRET` and `DATABASE_URL`.
+2. Start local infrastructure: `docker compose up -d db redis`.
+3. Install Node dependencies: `npm install`.
+4. Generate Prisma Client: `npm run db:generate`.
+5. Apply migrations: `npm run db:migrate`.
+6. Seed demo data: `npm run db:seed`.
+7. Start all three apps: `npm run dev`.
+
+- Web: http://localhost:3000
+- Express API: http://localhost:4000 (health: `/health`; routes: `/api/v1`)
+- Pricing API: http://localhost:8000 (OpenAPI: `/docs`)
+
+## Demo logins
+
+All three accounts are created by the seed script with the same demo password `TripSphere@123`. These credentials are strictly for evaluation/local use; change them before any publicly accessible deployment.
+
+| Role | Email |
+|---|---|
+| Traveler | traveler@trisphere.demo |
+| Property manager | manager@trisphere.demo |
+| Administrator | admin@trisphere.demo |
+
+## Booking consistency
+
+- Each inventory row represents one room type on one calendar date.
+- Holds lock all selected nightly inventory rows inside a serializable transaction.
+- Every night must be configured and have enough rooms before a booking is created.
+- Successful sandbox payment confirms the booking without restoring inventory.
+- Failed payment, expired holds and cancellation restore held inventory transactionally.
+- Payment and hold requests require idempotency keys.
+
+Payments are simulated. No payment gateway, real charge, hotel channel manager, mail provider or external booking partner is connected.
+
+## API overview
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Public |
+| POST | `/api/v1/auth/login` | Public |
+| GET | `/api/v1/properties` | Public |
+| GET | `/api/v1/properties/:slug` | Public |
+| GET | `/api/v1/availability` | Public |
+| POST | `/api/v1/bookings/holds` | Traveler |
+| POST | `/api/v1/bookings/:id/pay` | Booking owner |
+| POST | `/api/v1/bookings/:id/cancel` | Booking owner |
+| GET | `/api/v1/bookings/me` | Traveler |
+| GET | `/api/v1/manager/overview` | Manager, support or admin |
+| POST | `/api/v1/maintenance/expire-holds` | Admin |
+
+## Assessment and documentation
+
+- `docs/ASSESSMENT.md` — assessment coverage and scope notes.
+- `docs/DEMO.md` — demo accounts.
+- `docs/DEPLOYMENT.md` — cloud deployment checklist.
+- FastAPI OpenAPI docs at `/docs` when pricing service is running.
+
+## Security and demo scope
+
+Use synthetic traveler data only. Configure strong environment secrets outside source control. The seeded demo accounts are not production identities. The payment integration is a deterministic sandbox adapter rather than a real processor. Before using this project for real reservations, add provider-grade payment authentication, user session hardening, manager-to-property authorization, persistent background hold expiry, observability, backup/restore testing and a verified production security review.
