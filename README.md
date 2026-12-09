@@ -14,8 +14,10 @@ The web app is deployed on Vercel, while the Express API and FastAPI pricing ser
 
 ## Features
 
-- Search properties by destination and view property and room details.
-- Night-by-night availability lookup from PostgreSQL inventory.
+- Explore the public booking homepage and browse featured properties without signing in.
+- Search by destination, carry travel dates and guest counts into property details, and compare room options.
+- Create a traveler account or sign in only when proceeding to checkout.
+- Night-by-night availability lookup from PostgreSQL inventory before checkout.
 - Atomic room holds with expiry and idempotency protection.
 - Sandbox payment success/failure, confirmation, cancellation and refund-state handling.
 - JWT sign-in and role-protected manager/admin endpoints.
@@ -48,6 +50,14 @@ Requirements: Node.js 20+, Python 3.11+, and Docker.
 - Web: http://localhost:3000
 - Express API: http://localhost:4000 (health: `/health`; routes: `/api/v1`)
 - Pricing API: http://localhost:8000 (OpenAPI: `/docs`)
+
+## Typical traveler journey
+
+1. Open the homepage and browse stays or search for a destination.
+2. Open a property, select a room, dates and guest count, then check availability.
+3. Sign in or create an account when continuing to checkout; the selected booking details are preserved.
+4. Enter lead guest details and complete the sandbox payment.
+5. View the confirmed reservation under **My trips**. Browsing remains available after sign-in.
 
 ## Demo logins
 
