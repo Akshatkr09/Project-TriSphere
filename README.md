@@ -7,10 +7,10 @@
 ## Live application
 
 - **Web app:** https://trisphere-web-akshatkr09s-projects.vercel.app
-- **API health:** https://trisphere-api.onrender.com/health
-- **Pricing API docs:** https://trisphere-pricing.onrender.com/docs
+- **API health:** https://trisphere-api-final.onrender.com/health
+- **Pricing API docs:** https://trisphere-pricing-final.onrender.com/docs
 
-> Deployment URLs are configured in the hosting projects. A successful build and live runtime still depend on adding the Neon database URL and completing the initial deploy. Check the status before sharing a public demo.
+The API and pricing services are hosted on Render; the web app is hosted on Vercel. The API requires the Neon `DATABASE_URL` and a strong `JWT_ACCESS_SECRET` in Render before booking and login flows can run. On startup, the API applies Prisma migrations and seeds the synthetic demo accounts and properties.
 
 ## Features
 
