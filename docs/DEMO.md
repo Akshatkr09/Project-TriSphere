@@ -1,6 +1,6 @@
 # Demo accounts
 
-Seed script creates these synthetic accounts. Shared demo password: `TripSphere@123`.
+The seed script creates synthetic accounts with the shared evaluation-only password `TripSphere@123`.
 
 | Role | Email |
 |---|---|
@@ -8,4 +8,4 @@ Seed script creates these synthetic accounts. Shared demo password: `TripSphere@
 | Property manager | manager@trisphere.demo |
 | Administrator | admin@trisphere.demo |
 
-Change/remove these credentials before any public production deployment. They are for local evaluation only.
+Do not use these accounts or this password outside an isolated evaluation environment.
