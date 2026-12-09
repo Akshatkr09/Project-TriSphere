@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import { router } from "./routes/index.js";
 import { errorHandler } from "./lib/errors.js";
 export const app=express();
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({origin:(process.env.WEB_ORIGIN||"http://localhost:3000").split(",").map(v=>v.trim()),credentials:true}));
 app.use(express.json({limit:"100kb"}));
