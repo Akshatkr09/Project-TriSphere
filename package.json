@@ -1,5 +1,18 @@
 {
-  "name":"trisphere","version":"1.0.0","private":true,"workspaces":["apps/api","apps/web"],
-  "scripts":{"dev":"concurrently -n api,web,pricing \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:pricing\"","dev:api":"npm --workspace @trisphere/api run dev","dev:web":"npm --workspace @trisphere/web run dev","dev:pricing":"cd services/pricing && uvicorn app.main:app --reload --port 8000","build":"npm --workspace @trisphere/api run build && npm --workspace @trisphere/web run build","test":"npm --workspace @trisphere/api test","db:generate":"npm --workspace @trisphere/api run db:generate","db:migrate":"npm --workspace @trisphere/api run db:migrate","db:seed":"npm --workspace @trisphere/api run db:seed"},
+  "name":"trisphere",
+  "version":"1.0.0",
+  "private":true,
+  "workspaces":["apps/api","apps/web"],
+  "scripts":{
+    "dev":"concurrently -n api,web,pricing \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:pricing\"",
+    "dev:api":"npm --workspace @trisphere/api run dev",
+    "dev:web":"npm --workspace @trisphere/web run dev",
+    "dev:pricing":"cd services/pricing && uvicorn app.main:app --reload --port 8000",
+    "build":"npm --workspace @trisphere/api run build && npm --workspace @trisphere/web run build",
+    "test":"npm --workspace @trisphere/api test",
+    "db:generate":"npm --workspace @trisphere/api run db:generate",
+    "db:migrate":"npm --workspace @trisphere/api run db:migrate",
+    "db:seed":"npm --workspace @trisphere/api run db:seed"
+  },
   "devDependencies":{"concurrently":"^9.1.2","typescript":"^5.7.3"}
 }
