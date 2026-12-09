@@ -1,0 +1,2 @@
+const BASE=process.env.NEXT_PUBLIC_API_URL||"http://localhost:4000/api/v1";
+export async function api<T>(path:string,options:RequestInit={}):Promise<T>{const token=typeof window!=="undefined"?localStorage.getItem("trisphere_token"):null;const res=await fetch(BASE+path,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...options.headers},cache:"no-store"});const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body?.error?.message||body?.detail||"Request failed");return body as T;}
