@@ -2,7 +2,7 @@ services:
   - type: web
     name: trisphere-api
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
     buildCommand: npm install && npm run db:generate && npm --workspace @trisphere/api run build
     startCommand: npm --workspace @trisphere/api run start
@@ -15,15 +15,14 @@ services:
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: WEB_ORIGIN
-        value: https://trisphere.vercel.app
+        sync: false
       - key: HOLD_TTL_MINUTES
         value: "10"
   - type: web
     name: trisphere-pricing
     runtime: python
-    plan: starter
+    plan: free
     region: singapore
-    rootDir: services/pricing
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install -r services/pricing/requirements.txt
+    startCommand: cd services/pricing && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
